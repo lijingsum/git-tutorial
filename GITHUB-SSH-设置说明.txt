@@ -1,0 +1,22 @@
+GitHub SSH 设置（只需做一次）
+================================
+
+你的公钥已复制到剪贴板，浏览器应已打开 GitHub 添加页面：
+https://github.com/settings/ssh/new
+
+步骤：
+1. Title 随便填，例如：我的电脑 Cursor
+2. Key 框里 Ctrl+V 粘贴（已复制到剪贴板）
+3. 点击「Add SSH key」
+
+完成后，在 Cursor 终端运行测试：
+  ssh -T git@github.com
+
+看到 "Hi 你的用户名! You've successfully authenticated" 即成功。
+
+然后推送代码：
+  cd C:\Users\jing\Desktop\git-con
+  git push -u git-tutorial main
+
+公钥（备用，若剪贴板丢失）：
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIejxJG+1HNi4tDjIdpm2U1eSguqOsUMzAg+DnDqF8Ed git-con@github
