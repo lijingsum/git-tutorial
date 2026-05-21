@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办清单</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">待办清单</h1>
+      <p class="subtitle" id="dateLabel"></p>
+    </header>
+
+    <form class="add-form" id="addForm" autocomplete="off">
+      <input
+        type="text"
+        id="todoInput"
+        class="add-input"
+        placeholder="添加新任务…"
+        maxlength="200"
+        aria-label="新任务内容"
+      >
+      <button type="submit" class="add-btn" aria-label="添加任务">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </form>
+
+    <nav class="filters" role="tablist" aria-label="筛选任务">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">进行中</button>
+      <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">已完成</button>
+    </nav>
+
+    <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+
+    <footer class="footer" id="footer" hidden>
+      <span class="count" id="itemCount">0 项待办</span>
+      <button type="button" class="clear-btn" id="clearCompleted">清除已完成</button>
+    </footer>
+  </div>
+
+  <template id="todoTemplate">
+    <li class="todo-item">
+      <label class="todo-check">
+        <input type="checkbox" class="todo-checkbox">
+        <span class="checkmark"></span>
+      </label>
+      <span class="todo-text"></span>
+      <button type="button" class="delete-btn" aria-label="删除任务">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
